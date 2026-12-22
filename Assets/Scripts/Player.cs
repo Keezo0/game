@@ -16,10 +16,8 @@ public class Player : MonoBehaviour
     public AudioClip flipSound, pickupSound, hitSound; // можно оставить пустыми
     public AudioClip portalSound;      // звук портала, можно не заполнять
     public float shieldTime = 5f;
-    public float shipUpAccel = 26f;      // ускорение вверх, пока кнопка зажата
-    public float shipDownAccel = 20f;    // ускорение вниз, когда кнопка отпущена
-    public float shipMaxUp = 5f;         // предел скорости подъёма
-    public float shipMaxDown = 6f;       // предел скорости снижения
+    public float shipUpSpeed = 4.5f;     // скорость подъёма, пока кнопка зажата
+    public float shipDownSpeed = 3.5f;   // скорость снижения, когда кнопка отпущена     // предел скорости снижения
 
     public PlayerMode Mode { get; private set; }
 
@@ -67,7 +65,7 @@ public class Player : MonoBehaviour
             if (shipVisual) // наклон носа: -90 — прямо, -70 — вверх, -110 — вниз
                 shipVisual.transform.localRotation = Quaternion.RotateTowards(
                     shipVisual.transform.localRotation,
-                    Quaternion.Euler(0, 0, hold ? -70f : -110f),
+                    Quaternion.Euler(0, 0, hold ? 20f : -20f),
                     240f * Time.deltaTime);
             return;
         }
@@ -77,10 +75,8 @@ public class Player : MonoBehaviour
 
     void FixedUpdate()
     {
-    if (!GameManager.I.IsPlaying || Mode != PlayerMode.Ship) return;
-    float vy = rb.linearVelocity.y + (hold ? shipUpAccel : -shipDownAccel) * Time.fixedDeltaTime;
-    vy = Mathf.Clamp(vy, -shipMaxDown, shipMaxUp);
-    rb.linearVelocity = new Vector2(0, vy);
+        if (!GameManager.I.IsPlaying || Mode != PlayerMode.Ship) return;
+        rb.linearVelocity = new Vector2(0, hold ? shipUpSpeed : -shipDownSpeed);
     }   
 
     void Flip()

@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8875888572406101148}
   - component: {fileID: 2639187296068892566}
   - component: {fileID: 1747192277209287290}
+  - component: {fileID: 6038337055236276912}
   m_Layer: 0
   m_Name: Obstacle_Basic
   m_TagString: Untagged
@@ -84,8 +85,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.3047348, g: 0.45821416, b: 0.6037736, a: 1}
+  m_Sprite: {fileID: 21300000, guid: f3f439fdd451d9e408e85eed60a0b9a4, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -165,3 +166,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ba224f99b2ca8c4199c21887ce7d048, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Mover
+--- !u!114 &6038337055236276912
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3125348392961276305}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5452f596a6df2644093530032758b3b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThemedSprite
+  sprites: []
+  fadeTime: 0
