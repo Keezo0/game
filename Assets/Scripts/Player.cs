@@ -129,7 +129,7 @@ public class Player : MonoBehaviour
         if (other.TryGetComponent(out Pickup pickup))
         {
             if (pickup.isShield) SetShield(true);
-            else GameManager.I.AddScore(pickup.score);
+            else GameManager.I.AddCoin(pickup.score);
             Play(pickupSound);
             Destroy(other.gameObject);
         }
@@ -144,10 +144,30 @@ public class Player : MonoBehaviour
             if (hasShield)
             {
                 SetShield(false);
+                // препятствие рассыпается, осколки уносит вместе с миром
+                Shatter.Burst(other.GetComponent<SpriteRenderer>(), 0.2f,
+                    new Vector2(-GameManager.I.Speed * 0.3f, 3f));
                 Destroy(other.gameObject);
             }
-            else GameManager.I.Die();
+            else
+            {
+                Explode();
+                GameManager.I.Die();
+            }
         }
+    }
+
+    // Игрок рассыпается на пиксели и исчезает
+    void Explode()
+    {
+        SetShield(false);
+        SpriteRenderer view = Mode == PlayerMode.Ship && shipVisual
+            ? shipVisual.GetComponent<SpriteRenderer>()
+            : ballRenderer;
+        Shatter.Burst(view, 0.08f, new Vector2(1f, 5f));
+        view.enabled = false;
+        if (TryGetComponent(out TrailRenderer trail)) trail.enabled = false;
+        rb.simulated = false;
     }
 
     void SetShield(bool on)
