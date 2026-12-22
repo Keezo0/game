@@ -75,9 +75,11 @@ public class Player : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (!GameManager.I.IsPlaying || Mode != PlayerMode.Ship) return;
-        rb.linearVelocity = new Vector2(0, hold ? shipUpSpeed : -shipDownSpeed);
-    }
+    if (!GameManager.I.IsPlaying || Mode != PlayerMode.Ship) return;
+    float vy = rb.linearVelocity.y + (hold ? shipUpAccel : -shipDownAccel) * Time.fixedDeltaTime;
+    vy = Mathf.Clamp(vy, -shipMaxDown, shipMaxUp);
+    rb.linearVelocity = new Vector2(0, vy);
+    }   
 
     void Flip()
     {
