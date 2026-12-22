@@ -1,0 +1,84 @@
+using UnityEngine;
+
+// Переворот гравитации, подбор бонусов, щит и смерть.
+[RequireComponent(typeof(Rigidbody2D), typeof(AudioSource))]
+public class Player : MonoBehaviour
+{
+    public LayerMask ground;
+    public GameObject shieldVisual;      // дочерний полупрозрачный круг
+    public ParticleSystem flipParticles; // можно оставить пустым
+    public AudioClip flipSound, pickupSound, hitSound; // можно оставить пустыми
+
+    Rigidbody2D rb;
+    AudioSource sound;
+    bool hasShield;
+    public float shieldTime = 5f;
+    float shieldLeft;
+
+    void Awake()
+    {
+        rb = GetComponent<Rigidbody2D>();
+        sound = GetComponent<AudioSource>();
+        SetShield(false);
+    }
+
+    void Update()
+    {
+        if (!GameManager.I.IsPlaying) return;
+
+        if (hasShield)
+        {
+            shieldLeft -= Time.deltaTime;
+            if (shieldLeft <= 0) SetShield(false);
+            else if (shieldVisual) // последние 1,5 секунды мигает
+                shieldVisual.SetActive(shieldLeft > 1.5f || Mathf.Repeat(shieldLeft, 0.3f) > 0.15f);
+        }
+
+        if (Input.GetKeyDown(KeyCode.Space) && rb.IsTouchingLayers(ground)) Flip();
+    }
+
+    void Flip()
+    {
+        rb.gravityScale *= -1;
+        Vector3 scale = transform.localScale;
+        scale.y *= -1;
+        transform.localScale = scale;
+        if (flipParticles) flipParticles.Play();
+        Play(flipSound);
+    }
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (!GameManager.I.IsPlaying) return;
+
+        if (other.TryGetComponent(out Pickup pickup))
+        {
+            if (pickup.isShield) SetShield(true);
+            else GameManager.I.AddScore(pickup.score);
+            Play(pickupSound);
+            Destroy(other.gameObject);
+        }
+        else if (other.TryGetComponent(out Obstacle _))
+        {
+            Play(hitSound);
+            if (hasShield)
+            {
+                SetShield(false);
+                Destroy(other.gameObject);
+            }
+            else GameManager.I.Die();
+        }
+    }
+
+    void SetShield(bool on)
+    {
+        hasShield = on;
+        if (on) shieldLeft = shieldTime;
+        if (shieldVisual) shieldVisual.SetActive(on);
+    }
+    
+    void Play(AudioClip clip)
+    {
+        if (clip) sound.PlayOneShot(clip);
+    }
+}
