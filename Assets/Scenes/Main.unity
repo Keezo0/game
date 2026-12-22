@@ -692,13 +692,20 @@ MonoBehaviour:
   - {fileID: 3125348392961276305, guid: 8d9297b725040ae40bc1d8de7eab050c, type: 3}
   - {fileID: 900143657207984573, guid: 7720274050648d84db6d544565beb267, type: 3}
   - {fileID: 822679290565172774, guid: aa66dde1c34839a4e8269e33ee9f6586, type: 3}
+  shipObstacles: []
   coin: {fileID: 8298733308245862692, guid: f5521e4bc8b6c2044ad94c6ffd929fab, type: 3}
   shield: {fileID: 7869954275348543405, guid: e1936e313da622c469a7fb58f96fa7d5, type: 3}
+  shipPortal: {fileID: 0}
+  ballPortal: {fileID: 0}
   scorePerUnlock: 150
   minDelay: 1.1
   maxDelay: 1.7
   shieldChance: 0.1
   coinChance: 0.45
+  shipPortalMin: 5
+  shipPortalMax: 9
+  ballPortalMin: 3.5
+  ballPortalMax: 6
 --- !u!1 &1084893306
 GameObject:
   m_ObjectHideFlags: 0
