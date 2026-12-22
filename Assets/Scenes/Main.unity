@@ -692,11 +692,14 @@ MonoBehaviour:
   - {fileID: 3125348392961276305, guid: 8d9297b725040ae40bc1d8de7eab050c, type: 3}
   - {fileID: 900143657207984573, guid: 7720274050648d84db6d544565beb267, type: 3}
   - {fileID: 822679290565172774, guid: aa66dde1c34839a4e8269e33ee9f6586, type: 3}
-  shipObstacles: []
+  shipObstacles:
+  - {fileID: 8985730732608195735, guid: 3777cd6c356294346ac2e0f76c36451f, type: 3}
+  - {fileID: 876470676730176740, guid: 07fead92aa2684243a8bfa40d719a0f0, type: 3}
+  - {fileID: 5474342734784458706, guid: 2ea886926ec78764d84f2bf7b6a0579e, type: 3}
   coin: {fileID: 8298733308245862692, guid: f5521e4bc8b6c2044ad94c6ffd929fab, type: 3}
   shield: {fileID: 7869954275348543405, guid: e1936e313da622c469a7fb58f96fa7d5, type: 3}
-  shipPortal: {fileID: 0}
-  ballPortal: {fileID: 0}
+  shipPortal: {fileID: 2657515619124545461, guid: 02956ba330d7d0d439ece180b8a5fb22, type: 3}
+  ballPortal: {fileID: 6077340845269241279, guid: 3c6fac0df6bd7b74089aa5a8b86ecc9d, type: 3}
   scorePerUnlock: 150
   minDelay: 1.1
   maxDelay: 1.7

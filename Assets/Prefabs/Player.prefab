@@ -475,5 +475,5 @@ MonoBehaviour:
   hitSound: {fileID: 0}
   portalSound: {fileID: 0}
   shieldTime: 5
-  shipUpSpeed: 4.5
-  shipDownSpeed: 3.5
+  shipUpSpeed: 5.5
+  shipDownSpeed: 4.5
