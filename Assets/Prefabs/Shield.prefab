@@ -198,5 +198,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5452f596a6df2644093530032758b3b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThemedSprite
-  sprites: []
+  sprites:
+  - {fileID: 21300000, guid: 60936da18a7a3b34aaf0d392a08bc39a, type: 3}
+  - {fileID: 21300000, guid: cf61a0e979c9ada4ea4318b5a805ce7c, type: 3}
+  - {fileID: 21300000, guid: 6b5a63209f9074f449bb8ccb8c75d476, type: 3}
+  - {fileID: 21300000, guid: 32ff46244a5d2d547b8ef5ba6ac8202d, type: 3}
   fadeTime: 0
