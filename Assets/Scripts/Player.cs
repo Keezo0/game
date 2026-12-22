@@ -16,8 +16,10 @@ public class Player : MonoBehaviour
     public AudioClip flipSound, pickupSound, hitSound; // можно оставить пустыми
     public AudioClip portalSound;      // звук портала, можно не заполнять
     public float shieldTime = 5f;
-    public float shipUpSpeed = 4.5f;     // скорость подъёма, пока кнопка зажата
-    public float shipDownSpeed = 3.5f;   // скорость снижения, когда кнопка отпущена
+    public float shipUpAccel = 26f;      // ускорение вверх, пока кнопка зажата
+    public float shipDownAccel = 20f;    // ускорение вниз, когда кнопка отпущена
+    public float shipMaxUp = 5f;         // предел скорости подъёма
+    public float shipMaxDown = 6f;       // предел скорости снижения
 
     public PlayerMode Mode { get; private set; }
 

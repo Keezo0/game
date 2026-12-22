@@ -15,17 +15,25 @@ public class Spawner : MonoBehaviour
     // Задержка перед порталом; пока он едет к игроку, проходит ещё 1–3 с.
     public float shipPortalMin = 5f, shipPortalMax = 9f;
     public float ballPortalMin = 3.5f, ballPortalMax = 6f;
+    public float portalGap = 1f; // минимум секунд от последнего препятствия до портала
 
     float timer = 1f;
     float portalTimer;
-    float obstaclePause; // пока портал едет, новые препятствия не появляются
+    float obstaclePause;  // пока портал едет, новые препятствия не появляются
+    float sinceObstacle;  // сколько секунд прошло с последнего препятствия
     PlayerMode mode = PlayerMode.Ball;
 
-    void Start() => portalTimer = Random.Range(shipPortalMin, shipPortalMax);
+    void Start()
+    {
+        portalTimer = Random.Range(shipPortalMin, shipPortalMax);
+        sinceObstacle = portalGap; // в начале препятствий ещё нет — портал можно выпускать
+    }
 
     void Update()
     {
         if (!GameManager.I.IsPlaying) return;
+
+        sinceObstacle += Time.deltaTime;
 
         // 1. Порталы: в шарике — портал в самолёт, в самолёте — портал обратно.
         if (Player.I.Mode != mode)
@@ -38,10 +46,13 @@ public class Spawner : MonoBehaviour
         portalTimer -= Time.deltaTime;
         if (portalTimer <= 0)
         {
+            // Последнее препятствие ещё близко: ждём зазор и не спавним ничего нового.
+            if (sinceObstacle < portalGap) return;
+
             if (mode == PlayerMode.Ship)
             {
                 portalTimer = Random.Range(ballPortalMin, ballPortalMax);
-                float y = Random.Range(-1.5f, 1.5f); // случайная высота в тоннеле
+                float y = Random.Range(-0.9f, 0.9f); // случайная высота в тоннеле
                 Spawn(ballPortal, 14, y);            // в портал нужно залететь
             }
             else
@@ -59,6 +70,7 @@ public class Spawner : MonoBehaviour
         timer -= Time.deltaTime;
         if (timer > 0) return;
         timer = Random.Range(minDelay, maxDelay);
+        sinceObstacle = 0f;
 
         if (mode == PlayerMode.Ship)
         {
