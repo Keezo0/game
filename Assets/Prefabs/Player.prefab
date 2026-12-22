@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3197951323369354290}
   - component: {fileID: 8536843346422369770}
   m_Layer: 0
-  m_Name: Shield
+  m_Name: ShieldVisual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -198,7 +198,7 @@ GameObject:
   - component: {fileID: 7649286859191172404}
   - component: {fileID: 1820425492038760369}
   - component: {fileID: -5832769769549438483}
-  - component: {fileID: 3691432781867406149}
+  - component: {fileID: 8318097953626615658}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -468,7 +468,7 @@ MonoBehaviour:
   ground:
     serializedVersion: 2
     m_Bits: 8
-  shieldVisual: {fileID: 7869954275348543405, guid: e1936e313da622c469a7fb58f96fa7d5, type: 3}
+  shieldVisual: {fileID: 1040557402602395569}
   shipVisual: {fileID: 2964713347684031667}
   flipParticles: {fileID: 0}
   flipSound: {fileID: 0}
@@ -478,7 +478,7 @@ MonoBehaviour:
   shieldTime: 5
   shipUpSpeed: 5.5
   shipDownSpeed: 4.5
---- !u!114 &3691432781867406149
+--- !u!114 &8318097953626615658
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

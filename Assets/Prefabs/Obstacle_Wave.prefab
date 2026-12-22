@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 4716785507959587799}
   - component: {fileID: 3863621283264461723}
   - component: {fileID: 4974149900854368266}
-  - component: {fileID: -8213754016877212064}
+  - component: {fileID: 295862716263640839}
   m_Layer: 0
   m_Name: Obstacle_Wave
   m_TagString: Untagged
@@ -181,7 +181,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ba224f99b2ca8c4199c21887ce7d048, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Mover
---- !u!114 &-8213754016877212064
+--- !u!114 &295862716263640839
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

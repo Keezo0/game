@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 8071403302811367094}
   - component: {fileID: 7484743443312865922}
   - component: {fileID: -6414897759734953399}
-  - component: {fileID: 8766735412899678736}
+  - component: {fileID: 4609566654972866617}
   m_Layer: 0
   m_Name: Coin
   m_TagString: Untagged
@@ -186,7 +186,7 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!114 &8766735412899678736
+--- !u!114 &4609566654972866617
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 8875888572406101148}
   - component: {fileID: 2639187296068892566}
   - component: {fileID: 1747192277209287290}
-  - component: {fileID: 6038337055236276912}
+  - component: {fileID: -1810920182836307417}
   m_Layer: 0
   m_Name: Obstacle_Basic
   m_TagString: Untagged
@@ -166,7 +166,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ba224f99b2ca8c4199c21887ce7d048, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Mover
---- !u!114 &6038337055236276912
+--- !u!114 &-1810920182836307417
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

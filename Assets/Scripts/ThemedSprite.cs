@@ -38,6 +38,8 @@ public class ThemedSprite : MonoBehaviour
         var ghost = new GameObject("Fade").AddComponent<SpriteRenderer>();
         ghost.transform.SetParent(transform, false);
         ghost.sprite = sr.sprite;
+        ghost.drawMode = sr.drawMode;
+        if (sr.drawMode != SpriteDrawMode.Simple) ghost.size = sr.size;
         ghost.sharedMaterial = sr.sharedMaterial;
         ghost.sortingLayerID = sr.sortingLayerID;
         ghost.sortingOrder = sr.sortingOrder + 1;

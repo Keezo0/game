@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 4102927524972337652}
   - component: {fileID: 4909616342604548993}
   - component: {fileID: 1774153905090288845}
-  - component: {fileID: -7298913900176716344}
+  - component: {fileID: -1366566990066076401}
   m_Layer: 0
   m_Name: Obstacle_PillarUp
   m_TagString: Untagged
@@ -194,7 +194,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ba224f99b2ca8c4199c21887ce7d048, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Mover
---- !u!114 &-7298913900176716344
+--- !u!114 &-1366566990066076401
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
