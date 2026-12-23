@@ -384,7 +384,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.2
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -486,10 +486,10 @@ MonoBehaviour:
   shieldVisual: {fileID: 1040557402602395569}
   shipVisual: {fileID: 2964713347684031667}
   flipParticles: {fileID: 0}
-  flipSound: {fileID: 0}
-  pickupSound: {fileID: 0}
-  hitSound: {fileID: 0}
-  portalSound: {fileID: 0}
+  flipSound: {fileID: 8300000, guid: 0fe56cbf207a6034cb39f65d209ef28e, type: 3}
+  pickupSound: {fileID: 8300000, guid: 7624cb043e03ce04db6a9149fcaf67d1, type: 3}
+  hitSound: {fileID: 8300000, guid: 86a30fa7466ecb74682240f069962594, type: 3}
+  portalSound: {fileID: 8300000, guid: 4b776926fef80fe4c87d16b3115a1579, type: 3}
   shieldTime: 5
   shipUpSpeed: 5.5
   shipDownSpeed: 4.5
