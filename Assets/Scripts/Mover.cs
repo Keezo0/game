@@ -1,6 +1,5 @@
 using UnityEngine;
 
-// Двигает объект влево. Нужен препятствиям, монеткам и щитам.
 public class Mover : MonoBehaviour
 {
     void Update()

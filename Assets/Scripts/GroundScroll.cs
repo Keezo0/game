@@ -1,10 +1,9 @@
 using UnityEngine;
 
-// Двигает землю, потолок или фон влево вместе с миром и незаметно возвращает назад.
 public class GroundScroll : MonoBehaviour
 {
-    public float tileWidth = 4f;   // ширина одной картинки в юнитах
-    public float speedFactor = 1f; // 1 = скорость препятствий, 0.2 = в пять раз медленнее
+    public float tileWidth = 4f;
+    public float speedFactor = 1f;
 
     float startX, offset;
 

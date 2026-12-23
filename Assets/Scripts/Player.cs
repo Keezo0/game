@@ -1,23 +1,21 @@
 using UnityEngine;
 
-// Режим игрока: шарик переворачивает гравитацию, самолёт летит, пока зажата кнопка.
 public enum PlayerMode { Ball, Ship }
 
-// Переворот гравитации, полёт самолёта, подбор бонусов, щит и смерть.
 [RequireComponent(typeof(Rigidbody2D), typeof(AudioSource))]
 public class Player : MonoBehaviour
 {
     public static Player I { get; private set; }
 
     public LayerMask ground;
-    public GameObject shieldVisual;      // дочерний полупрозрачный круг
-    public GameObject shipVisual;        // дочерний треугольник-самолёт
-    public ParticleSystem flipParticles; // можно оставить пустым
-    public AudioClip flipSound, pickupSound, hitSound; // можно оставить пустыми
-    public AudioClip portalSound;      // звук портала, можно не заполнять
+    public GameObject shieldVisual;
+    public GameObject shipVisual;
+    public ParticleSystem flipParticles;
+    public AudioClip flipSound, pickupSound, hitSound;
+    public AudioClip portalSound;
     public float shieldTime = 5f;
-    public float shipUpSpeed = 4.5f;     // скорость подъёма, пока кнопка зажата
-    public float shipDownSpeed = 3.5f;   // скорость снижения, когда кнопка отпущена     // предел скорости снижения
+    public float shipUpSpeed = 4.5f;
+    public float shipDownSpeed = 3.5f;
 
     public PlayerMode Mode { get; private set; }
 
@@ -53,16 +51,15 @@ public class Player : MonoBehaviour
         {
             shieldLeft -= Time.deltaTime;
             if (shieldLeft <= 0) SetShield(false);
-            else if (shieldVisual) // последние 1,5 секунды мигает
+            else if (shieldVisual)
                 shieldVisual.SetActive(
                     shieldLeft > 1.5f || Mathf.Repeat(shieldLeft, 0.3f) > 0.15f);
         }
 
         if (Mode == PlayerMode.Ship)
         {
-            // Самолёт: зажатая кнопка мыши или пробел — вверх, отпущенная — вниз.
             hold = Input.GetMouseButton(0) || Input.GetKey(KeyCode.Space);
-            if (shipVisual) // наклон носа: -90 — прямо, -70 — вверх, -110 — вниз
+            if (shipVisual)
                 shipVisual.transform.localRotation = Quaternion.RotateTowards(
                     shipVisual.transform.localRotation,
                     Quaternion.Euler(0, 0, hold ? 20f : -20f),
@@ -89,29 +86,26 @@ public class Player : MonoBehaviour
         Play(flipSound);
     }
 
-    // Вызывается порталом: переключает шарик и самолёт.
     public void SetMode(PlayerMode newMode)
     {
         if (Mode == newMode) return;
         Mode = newMode;
         hold = false;
 
-        // после переворота кубик мог висеть вверх ногами — выравниваем
         Vector3 scale = transform.localScale;
         scale.y = Mathf.Abs(scale.y);
         transform.localScale = scale;
 
         if (Mode == PlayerMode.Ship)
         {
-            // высотой управляет скрипт, а не гравитация
             rb.gravityScale = 0f;
-            col.size = new Vector2(0.9f, 0.6f); // хитбокс самолёта меньше кубика
+            col.size = new Vector2(0.9f, 0.6f);
             if (ballRenderer) ballRenderer.enabled = false;
             if (shipVisual) shipVisual.SetActive(true);
         }
         else
         {
-            rb.gravityScale = ballGravity; // шарик всегда возвращается на пол
+            rb.gravityScale = ballGravity;
             col.size = ballCollider;
             if (ballRenderer) ballRenderer.enabled = true;
             if (shipVisual) shipVisual.SetActive(false);
@@ -136,7 +130,7 @@ public class Player : MonoBehaviour
         else if (other.TryGetComponent(out Portal portal))
         {
             SetMode(portal.targetMode);
-            Destroy(other.gameObject); // портал исчезает после использования
+            Destroy(other.gameObject);
         }
         else if (other.TryGetComponent(out Obstacle _))
         {
@@ -144,7 +138,6 @@ public class Player : MonoBehaviour
             if (hasShield)
             {
                 SetShield(false);
-                // препятствие рассыпается, осколки уносит вместе с миром
                 Shatter.Burst(other.GetComponent<SpriteRenderer>(), 0.2f,
                     new Vector2(-GameManager.I.Speed * 0.3f, 3f));
                 Destroy(other.gameObject);
@@ -157,7 +150,6 @@ public class Player : MonoBehaviour
         }
     }
 
-    // Игрок рассыпается на пиксели и исчезает
     void Explode()
     {
         SetShield(false);

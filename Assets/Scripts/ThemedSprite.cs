@@ -1,12 +1,11 @@
 using System.Collections;
 using UnityEngine;
 
-// Меняет картинку объекта вместе с темой.
 [RequireComponent(typeof(SpriteRenderer))]
 public class ThemedSprite : MonoBehaviour
 {
-    public Sprite[] sprites;   // по одной картинке на тему, порядок везде одинаковый
-    public float fadeTime = 0; // плавная смена в секундах, нужна только фону
+    public Sprite[] sprites;
+    public float fadeTime = 0;
 
     SpriteRenderer sr;
 
@@ -32,7 +31,6 @@ public class ThemedSprite : MonoBehaviour
         sr.sprite = sprites[ThemeSwitcher.Current % sprites.Length];
     }
 
-    // Копия со старой картинкой растворяется поверх новой
     IEnumerator FadeOut()
     {
         var ghost = new GameObject("Fade").AddComponent<SpriteRenderer>();

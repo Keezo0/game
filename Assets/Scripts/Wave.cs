@@ -1,6 +1,5 @@
 using UnityEngine;
 
-// Качает препятствие между полом и потолком.
 public class Wave : MonoBehaviour
 {
     public float height = 2.5f;

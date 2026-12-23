@@ -1,8 +1,6 @@
 using System;
 using UnityEngine;
 
-// Включает следующую тему каждый раз, когда игрок проходит через портал.
-// Один объект на сцене.
 [DefaultExecutionOrder(-100)]
 public class ThemeSwitcher : MonoBehaviour
 {
@@ -13,7 +11,7 @@ public class ThemeSwitcher : MonoBehaviour
 
     PlayerMode lastMode = PlayerMode.Ball;
 
-    void Awake() => Current = 0; // после рестарта снова первая тема
+    void Awake() => Current = 0;
 
     void Update()
     {

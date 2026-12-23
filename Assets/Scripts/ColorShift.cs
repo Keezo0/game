@@ -1,6 +1,5 @@
 using UnityEngine;
 
-// Меняет цвет фона с ростом счёта. Вешать на Main Camera.
 [RequireComponent(typeof(Camera))]
 public class ColorShift : MonoBehaviour
 {

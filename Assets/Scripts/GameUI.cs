@@ -3,11 +3,10 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Меню, счёт во время игры и окно проигрыша. Висит на Canvas.
 public class GameUI : MonoBehaviour
 {
     public GameObject menuPanel, hud, gameOverPanel;
-    public RectTransform menuWindow, gameOverWindow; // окна, которые плавно появляются
+    public RectTransform menuWindow, gameOverWindow;
 
     public TMP_Text menuBestText, menuCoinsText;
     public TMP_Text scoreText, coinText;
@@ -15,7 +14,7 @@ public class GameUI : MonoBehaviour
     public GameObject newRecord;
 
     public Button playButton, quitButton, restartButton, menuButton;
-    public float gameOverDelay = 0.9f; // чтобы успеть увидеть, как рассыпается игрок
+    public float gameOverDelay = 0.9f;
 
     int shownCoins;
 
@@ -24,7 +23,7 @@ public class GameUI : MonoBehaviour
         playButton.onClick.AddListener(() => GameManager.I.StartGame());
         restartButton.onClick.AddListener(() => GameManager.I.Restart());
         menuButton.onClick.AddListener(() => GameManager.I.ToMenu());
-        quitButton.onClick.AddListener(Application.Quit); // работает только в билде
+        quitButton.onClick.AddListener(Application.Quit);
     }
 
     void OnEnable()
@@ -57,7 +56,7 @@ public class GameUI : MonoBehaviour
         if (GameManager.I.Coins == shownCoins) return;
         shownCoins = GameManager.I.Coins;
         coinText.text = shownCoins.ToString();
-        StartCoroutine(Pop(coinText.rectTransform, 1.5f, 0.2f)); // цифра подпрыгивает
+        StartCoroutine(Pop(coinText.rectTransform, 1.5f, 0.2f));
     }
 
     void ShowGame()
@@ -88,7 +87,6 @@ public class GameUI : MonoBehaviour
         yield return Pop(gameOverWindow, 0.7f, 0.25f);
     }
 
-    // Плавно меняет размер от from до обычного
     IEnumerator Pop(RectTransform target, float from, float time)
     {
         for (float t = 0; t < time; t += Time.deltaTime)

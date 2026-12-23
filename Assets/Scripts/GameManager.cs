@@ -2,8 +2,6 @@ using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// Состояние игры: меню, игра, проигрыш. Скорость, счёт и монеты. Один объект на сцене.
-// Порядок 100: выполняется после Player, поэтому пробел, начавший игру, не переворачивает кубик.
 [DefaultExecutionOrder(100)]
 public class GameManager : MonoBehaviour
 {
@@ -11,7 +9,7 @@ public class GameManager : MonoBehaviour
     public static event Action OnGameStarted;
     public static event Action OnPlayerDied;
 
-    static bool skipMenu; // после «Заново» игра начинается сразу, без меню
+    static bool skipMenu;
 
     public float startSpeed = 7f;
     public float acceleration = 0.15f;
@@ -76,6 +74,5 @@ public class GameManager : MonoBehaviour
         ToMenu();
     }
 
-    // Загружает сцену заново. Если skipMenu не включён, откроется меню.
     public void ToMenu() => SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
 }

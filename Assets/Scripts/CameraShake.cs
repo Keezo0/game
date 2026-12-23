@@ -1,7 +1,6 @@
 using System.Collections;
 using UnityEngine;
 
-// Трясёт камеру при смерти. Вешать на Main Camera.
 public class CameraShake : MonoBehaviour
 {
     public float duration = 0.25f, power = 0.3f;

@@ -1,7 +1,5 @@
 using UnityEngine;
 
-// Рассыпает картинку на кусочки. Вешать никуда не нужно, вызывается из кода:
-// Shatter.Burst(спрайт, размер кусочка в юнитах, толчок).
 public class Shatter : MonoBehaviour
 {
     const float Life = 1.3f, Gravity = 20f, FloorY = -3f;
@@ -24,7 +22,6 @@ public class Shatter : MonoBehaviour
         float ppu = sprite.pixelsPerUnit;
         Vector3 scale = source.transform.lossyScale;
 
-        // Сколько кусочков помещается по ширине и высоте
         int nx = Mathf.Clamp(Mathf.RoundToInt(rect.width / ppu * Mathf.Abs(scale.x) / pieceSize), 1, 30);
         int ny = Mathf.Clamp(Mathf.RoundToInt(rect.height / ppu * Mathf.Abs(scale.y) / pieceSize), 1, 30);
         float w = rect.width / nx, h = rect.height / ny;
@@ -37,7 +34,6 @@ public class Shatter : MonoBehaviour
         for (int x = 0; x < nx; x++)
         {
             int i = y * nx + x;
-            // Кусочек показывает свою часть исходной картинки
             Rect part = new Rect(rect.x + x * w, rect.y + y * h, w, h);
             part.width = Mathf.Min(part.width, sprite.texture.width - part.x);
             part.height = Mathf.Min(part.height, sprite.texture.height - part.y);
@@ -55,7 +51,6 @@ public class Shatter : MonoBehaviour
             piece.transform.rotation = source.transform.rotation;
             piece.transform.localScale = scale;
 
-            // Летит от центра, плюс общий толчок и немного случайности
             Vector2 away = piece.transform.position - source.transform.position;
             pieces[i] = piece;
             velocities[i] = push + away * 4f + Random.insideUnitCircle * 3f;
@@ -72,12 +67,12 @@ public class Shatter : MonoBehaviour
             return;
         }
 
-        float alpha = Mathf.Clamp01((Life - age) / (Life * 0.4f)); // под конец растворяется
+        float alpha = Mathf.Clamp01((Life - age) / (Life * 0.4f));
         for (int i = 0; i < pieces.Length; i++)
         {
             velocities[i].y -= Gravity * Time.deltaTime;
             Vector3 p = pieces[i].transform.position + (Vector3)velocities[i] * Time.deltaTime;
-            if (p.y < FloorY && velocities[i].y < 0) // отскок от земли
+            if (p.y < FloorY && velocities[i].y < 0)
             {
                 p.y = FloorY;
                 velocities[i] = new Vector2(velocities[i].x * 0.6f, velocities[i].y * -0.35f);
@@ -96,6 +91,6 @@ public class Shatter : MonoBehaviour
     {
         if (pieces == null) return;
         foreach (SpriteRenderer piece in pieces)
-            if (piece) Destroy(piece.sprite); // созданные спрайты сами не удаляются
+            if (piece) Destroy(piece.sprite);
     }
 }
